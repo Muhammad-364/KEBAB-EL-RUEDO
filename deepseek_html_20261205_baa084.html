@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebab El Ruedo | Pedidos Online</title>
+    <meta name="description" content="El auténtico sabor del Doner Kebab y Pizzeria en La Almunia. Comida para llevar, tomar aquí y servicio a domicilio.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- =========================================
+         MAIN SITE (CUSTOMER VIEW)
+         ========================================= -->
+    <div id="mainSite">
+
+        <!-- Navigation -->
+        <header class="header" id="header">
+            <div class="container nav-container">
+                <a href="#" class="logo">
+                    <span class="logo-text">KEBAB <span class="gold-text">EL RUEDO</span></span>
+                </a>
+
+                <nav class="nav-menu" id="nav-menu">
+                    <ul class="nav-list">
+                        <li><a href="#home" class="nav-link active">Inicio</a></li>
+                        <li><a href="#about" class="nav-link">Nosotros</a></li>
+                        <li><a href="#menu" class="nav-link">Carta</a></li>
+                        <li><a href="#contact" class="nav-link">Contacto</a></li>
+                    </ul>
+                    <div class="nav-actions" style="margin-top: 20px;">
+                        <a href="tel:976812695" class="btn btn-outline"><i class="fa-solid fa-phone"></i> 976 812 695</a>
+                    </div>
+                </nav>
+
+                <div class="hamburger" id="hamburger">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="badge"><i class="fa-solid fa-crown"></i> Mejor Sabor Calidad</span>
+                    <h1 class="hero-title">DONER KEBAB<br><span class="gold-text">& PIZZERIA</span></h1>
+                    <p class="hero-subtitle">Raciones • Comida para llevar • Tomar aquí</p>
+                    <div class="hero-buttons">
+                        <a href="#menu" class="btn btn-primary">Pedir Online</a>
+                        <a href="tel:976812695" class="btn btn-outline" style="border-color: var(--gold);"><i class="fa-solid fa-phone"></i> Llamar</a>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <div class="hero-blob"></div>
+                    <img src="https://images.unsplash.com/photo-1561651823-34feb02250e4?q=80&w=1000&auto=format&fit=crop" alt="Delicioso Doner Kebab" class="hero-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Strip -->
+        <section class="info-strip" id="about">
+            <div class="container strip-container">
+                <div class="strip-item">
+                    <i class="fa-solid fa-motorcycle"></i>
+                    <div>
+                        <h4>Servicio a Domicilio</h4>
+                        <p>Fuera de la almunia 3€ | En la almunia 1€</p>
+                    </div>
+                </div>
+                <div class="strip-item">
+                    <i class="fa-solid fa-box"></i>
+                    <div>
+                        <h4>Pedido Mínimo</h4>
+                        <p>En La Almunia 10€ | Fuera 25€</p>
+                    </div>
+                </div>
+                <div class="strip-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <h4>Horario</h4>
+                        <p>Dom-Jue: 9:30 - 00:00 | Vie-Sáb: 9:30 - 01:00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section class="menu-section" id="menu">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Nuestra Carta</h2>
+                    <p class="section-desc">Selecciona tus platos favoritos y añádelos al pedido.</p>
+                </div>
+
+                <div class="menu-filters">
+                    <button class="filter-btn active" data-filter="all">Todo</button>
+                    <button class="filter-btn" data-filter="pizza">Pizzas</button>
+                    <button class="filter-btn" data-filter="rollo">Rollos</button>
+                    <button class="filter-btn" data-filter="kebab">Kebabs</button>
+                    <button class="filter-btn" data-filter="hamburguesa">Hamburguesas</button>
+                    <button class="filter-btn" data-filter="menu">Menús</button>
+                    <button class="filter-btn" data-filter="nuggets">Nuggets y Aperitivos</button>
+                    <button class="filter-btn" data-filter="platos">Platos</button>
+                </div>
+
+                <div class="extras-banner">
+                    <i class="fa-solid fa-circle-plus"></i> <strong>Personaliza tu pedido:</strong> Añade extras como queso, bacon o salsas especiales (+0,50€ cada uno)
+                </div>
+
+                <div class="menu-grid" id="menu-grid"></div>
+            </div>
+        </section>
+
+        <!-- Cart Floating Button -->
+        <div class="cart-toggle" id="cart-toggle">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="cart-count" id="cart-count">0</span>
+        </div>
+
+        <!-- Cart Sidebar -->
+        <aside class="cart-sidebar" id="cart-sidebar">
+            <div class="cart-header">
+                <h3>Tu Pedido</h3>
+                <button class="close-cart" id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="order-type-toggle">
+                <button class="order-type-btn active" data-type="delivery">Domicilio</button>
+                <button class="order-type-btn" data-type="pickup">Recoger</button>
+                <button class="order-type-btn" data-type="table">Mesa</button>
+            </div>
+
+            <div class="cart-items" id="cart-items">
+                <p class="empty-cart-msg">Tu carrito está vacío.</p>
+            </div>
+
+            <div class="cart-footer">
+                <div class="cart-summary-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">0.00€</span>
+                </div>
+                <div class="cart-summary-row" id="delivery-row">
+                    <span>Envío</span>
+                    <span id="cart-delivery">0.00€</span>
+                </div>
+                <div class="cart-summary-row total">
+                    <span>Total</span>
+                    <span id="cart-total-price">0.00€</span>
+                </div>
+
+                <div class="warning-msg" id="min-order-warning">
+                    <i class="fa-solid fa-circle-exclamation"></i> Mínimo para envío: <span id="min-order-val">10€</span>
+                </div>
+
+                <button class="btn btn-primary btn-block" id="checkout-btn" style="margin-top: 20px;">Tramitar Pedido</button>
+            </div>
+        </aside>
+        <div class="cart-overlay" id="cart-overlay"></div>
+
+        <!-- Item Customization Modal (Sizes & Extras) -->
+        <div class="extras-modal-overlay" id="extras-modal">
+            <div class="extras-modal">
+                <div class="extras-modal-header">
+                    <h3 id="extras-modal-title">Personalizar</h3>
+                    <button class="close-cart" onclick="closeExtrasModal()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="extras-modal-body" id="extras-modal-body"></div>
+                <div class="extras-modal-footer">
+                    <div class="extras-summary">
+                        <span>Total seleccionado:</span>
+                        <span class="extras-total" id="extras-total">0,00€</span>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="extras-confirm-btn">
+                        <i class="fa-solid fa-check"></i> Añadir al pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Modal -->
+        <div class="modal-overlay" id="checkout-modal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Finalizar Pedido</h3>
+                    <button class="close-cart" onclick="closeCheckout()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <form id="checkout-form">
+                        <div class="form-group">
+                            <label>Nombre Completo</label>
+                            <input type="text" class="form-control" id="cust-name" required placeholder="Ej. Juan Pérez">
+                        </div>
+                        <div class="form-group" id="address-group">
+                            <label>Dirección de Entrega</label>
+                            <input type="text" class="form-control" id="cust-address" placeholder="Calle, número, piso...">
+                        </div>
+                        <div class="form-group" id="table-group" style="display: none;">
+                            <label><i class="fa-solid fa-chair"></i> Número de Mesa</label>
+                            <input type="text" class="form-control" id="cust-table" placeholder="Ej. 5, Terraza 2, Barra...">
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono de Contacto</label>
+                            <input type="tel" class="form-control" id="cust-phone" required placeholder="Ej. 600 000 000">
+                        </div>
+                        <div class="form-group">
+                            <label>Notas adicionales (opcional)</label>
+                            <input type="text" class="form-control" id="cust-notes" placeholder="Sin cebolla, salsa extra, etc.">
+                        </div>
+
+                        <div class="form-group" style="margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                            <label>Método de Pago</label>
+                            <div class="payment-methods">
+                                <button type="button" class="payment-btn active" id="pay-cash-btn" onclick="setPaymentMethod('cash')">
+                                    <i class="fa-solid fa-money-bill-wave"></i> Efectivo
+                                </button>
+                                <button type="button" class="payment-btn" id="pay-card-btn" onclick="setPaymentMethod('card')">
+                                    <i class="fa-solid fa-credit-card"></i> Tarjeta (Local)
+                                </button>
+                            </div>
+
+                            <div class="cash-section active" id="cash-section">
+                                <label style="color: var(--gold); font-size: 0.85rem; margin-bottom: 8px;">¿Con cuánto vas a pagar? (€)</label>
+                                <input type="number" class="form-control" id="cash-paid" step="0.01" min="0" placeholder="Ej. 20.00" oninput="calculateChange()">
+
+                                <div class="change-display" id="change-display" style="display: none;">
+                                    <span>Tu cambio:</span>
+                                    <span id="change-amount">0.00€</span>
+                                </div>
+                                <div class="change-error" id="change-error">
+                                    <i class="fa-solid fa-circle-exclamation"></i> El efectivo no cubre el total del pedido.
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 20px;" id="submit-order-btn">
+                            <i class="fa-brands fa-whatsapp"></i> Enviar Pedido por WhatsApp
+                        </button>
+                        <p style="text-align:center; color:var(--text-muted); font-size:0.75rem; margin-top:12px;">
+                            <i class="fa-brands fa-whatsapp"></i> El ticket se enviará automáticamente al restaurante por WhatsApp.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer" id="contact">
+            <div class="container footer-grid">
+                <div class="footer-brand">
+                    <h2 class="logo-text">KEBAB <span class="gold-text">EL RUEDO</span></h2>
+                    <p class="footer-desc">El auténtico sabor del Doner Kebab y Pizzeria en La Almunia. Calidad y servicio en cada bocado.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-contact">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-location-dot"></i> Plaza La Paz, 1 (Frente al Juzgado)</li>
+                        <li><i class="fa-solid fa-phone"></i> <a href="tel:976812695">976 812 695</a></li>
+                        <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/34632206075" target="_blank">632 206 075</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-hours">
+                    <h3>Horario</h3>
+                    <ul>
+                        <li><strong>Domingo a Jueves:</strong><br>9:30h a 00:00h</li>
+                        <li><strong>Viernes, Sábados y Festivos:</strong><br>9:30h a 01:00h</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Kebab El Ruedo. Todos los derechos reservados.</p>
+            </div>
+        </footer>
+
+    </div><!-- /mainSite -->
+
+    <!-- Success Toast -->
+    <div class="toast" id="successToast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">¡Pedido enviado!</span>
+    </div>
+
+    <!-- Status Update Toast -->
+    <div class="status-toast" id="statusToast">
+        <i class="fa-solid fa-bell"></i>
+        <span id="statusToastMessage">Estado actualizado</span>
+    </div>
+
+    <!-- =========================================
+         CUSTOMER ORDER TRACKER WIDGET
+         ========================================= -->
+    <div class="order-tracker" id="orderTracker">
+        <div class="ot-header" onclick="toggleTrackerCollapse()">
+            <div class="ot-header-left">
+                <i class="fa-solid fa-receipt"></i>
+                <div>
+                    <div class="ot-title">Sigue tu pedido</div>
+                    <div class="ot-order-id" id="otOrderId">—</div>
+                </div>
+            </div>
+            <button class="ot-toggle" id="otToggle" onclick="event.stopPropagation(); toggleTrackerCollapse();">
+                <i class="fa-solid fa-chevron-up"></i>
+            </button>
+        </div>
+        <div class="ot-body">
+            <div class="ot-steps" id="otSteps"></div>
+            <div class="ot-footer">
+                <span>Total: <strong id="otTotal">0,00€</strong></span>
+                <span id="otUpdated">—</span>
+            </div>
+            <div class="ot-actions">
+                <button class="ot-wa-btn" onclick="resendOrderToWhatsApp()">
+                    <i class="fa-brands fa-whatsapp"></i> Reenviar ticket al restaurante
+                </button>
+            </div>
+        </div>
+        <button class="ot-close" onclick="hideTracker()" title="Cerrar">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
